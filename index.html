@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Fit - Gimnasio en Ciudad Juárez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #00ff00;
+            --dark-blue: #000080;
+            --dark-gray: #2d2d2d;
+            --black: #000000;
+        }
+        
+        .neon-green { color: var(--neon-green); }
+        .bg-neon-green { background-color: var(--neon-green); }
+        .dark-blue { color: var(--dark-blue); }
+        .bg-dark-blue { background-color: var(--dark-blue); }
+        .dark-gray { color: var(--dark-gray); }
+        .bg-dark-gray { background-color: var(--dark-gray); }
+        
+        .glow {
+            text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green), 0 0 30px var(--neon-green);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 0, 0.3);
+        }
+        
+        .chat-bot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-window {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            height: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--dark-blue), var(--neon-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .logo-letters {
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(45,45,45,0.8) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+                 .hero-bg::before {
+             content: '';
+             position: absolute;
+             top: 0;
+             left: 0;
+             right: 0;
+             bottom: 0;
+             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%2300ff00" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+             opacity: 0.3;
+         }
+
+         /* Estilos para la nueva sección Power Fit */
+         .powerfit-section {
+             max-width: 900px;
+             margin: auto;
+             padding: 40px 20px;
+             font-family: 'Segoe UI', sans-serif;
+             line-height: 1.6;
+             color: #e0e0e0;
+             text-align: center;
+             opacity: 0;
+             transform: translateY(30px);
+             animation: fadeInUp 1.2s ease forwards;
+         }
+
+         .powerfit-section h1 {
+             font-size: 2.5rem;
+             font-weight: 800;
+             color: var(--neon-green);
+             margin-bottom: 20px;
+             animation: fadeIn 1s ease forwards;
+             text-shadow: 0 0 10px var(--neon-green);
+         }
+
+         .powerfit-section p {
+             font-size: 1.1rem;
+             color: #e0e0e0;
+             margin-bottom: 20px;
+             animation: fadeIn 1.5s ease forwards;
+         }
+
+         .powerfit-section strong {
+             color: var(--neon-green);
+             font-weight: bold;
+         }
+
+         .cta-container {
+             margin-top: 30px;
+             animation: fadeIn 2s ease forwards;
+         }
+
+         .cta-button {
+             background-color: var(--neon-green);
+             color: black;
+             padding: 14px 28px;
+             border-radius: 30px;
+             text-decoration: none;
+             font-size: 1.1rem;
+             font-weight: bold;
+             display: inline-block;
+             transition: background 0.3s ease, transform 0.3s ease;
+         }
+
+         .cta-button:hover {
+             background-color: #00cc00;
+             transform: translateY(-2px);
+         }
+
+         @keyframes fadeInUp {
+             to {
+                 opacity: 1;
+                 transform: translateY(0);
+             }
+         }
+
+         @keyframes fadeIn {
+             from {
+                 opacity: 0;
+             }
+             to {
+                 opacity: 1;
+             }
+         }
+
+         @media (max-width: 600px) {
+             .powerfit-section h1 {
+                 font-size: 2rem;
+             }
+             .powerfit-section p {
+                 font-size: 1rem;
+             }
+         }
+    </style>
+</head>
+<body class="gradient-bg text-white">
+    <!-- Header -->
+    <header class="bg-black bg-opacity-90 backdrop-blur-sm fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="logo-circle">
+                        <div class="logo-letters">PF</div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">
+                            <span class="neon-green">POWER</span><span class="dark-blue">FIT</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="hover:text-neon-green transition-colors">Inicio</a>
+                    <a href="#horarios" class="hover:text-neon-green transition-colors">Horarios</a>
+                    <a href="#planes" class="hover:text-neon-green transition-colors">Planes</a>
+                    <a href="#contacto" class="hover:text-neon-green transition-colors">Contacto</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-24 pb-16 hero-bg relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="logo-circle mr-6">
+                            <div class="logo-letters">PF</div>
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-bold">
+                            <span class="neon-green glow">POWER</span><br>
+                            <span class="dark-blue">FIT</span>
+                        </h1>
+                    </div>
+                                         <section class="powerfit-section">
+                         <h1>Tu entrenamiento, sin límites.</h1>
+                         
+                         <p>
+                           En <strong>Power Fit</strong> y <strong>Gym Digital Power Fit</strong> transformamos tu manera de entrenar.  
+                           Ya sea en el gimnasio o desde casa, tendrás acceso a <strong>rutinas personalizadas</strong>,  
+                           <strong>planes de entrenamiento digital</strong> y la guía de <strong>entrenadores profesionales</strong>  
+                           que te acompañarán en cada paso.
+                         </p>
+                         
+                         <p>
+                           Descubre <strong>ejercicios para tonificar, ganar fuerza y mejorar tu condición física</strong>,  
+                           diseñados para adaptarse a cualquier nivel.  
+                           <strong>Entrena donde quieras, cuando quieras</strong>, y alcanza tus metas con el respaldo de  
+                           <strong>Power Fit</strong>.
+                         </p>
+
+                         <div class="cta-container">
+                           <a href="#planes" class="cta-button">Ver Planes de Entrenamiento</a>
+                         </div>
+                     </section>
+                                         <div class="flex flex-col sm:flex-row gap-4">
+                         <a href="#planes" class="bg-neon-green text-black font-bold py-3 px-8 rounded-lg hover:bg-green-400 transition-colors text-center">
+                             Ver Planes
+                         </a>
+                         <a href="#contacto" class="border-2 border-neon-green text-neon-green font-bold py-3 px-8 rounded-lg hover:bg-neon-green hover:text-black transition-colors text-center">
+                             Contactar
+                         </a>
+                     </div>
+                                 </div>
+                 <div class="relative flex justify-center items-center">
+                     <div class="w-full h-96 flex items-center justify-center">
+                         <div class="text-center">
+                             <div class="logo-circle mx-auto mb-6" style="width: 150px; height: 150px; box-shadow: 0 0 40px rgba(0, 255, 0, 0.6);">
+                                 <div class="logo-letters" style="font-size: 60px;">PF</div>
+                             </div>
+                             <h2 class="text-5xl font-bold mb-4">
+                                 <span class="neon-green glow">POWER</span><br><span class="dark-blue">FIT</span>
+                             </h2>
+                             <p class="text-lg text-gray-300">Transforma tu vida</p>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+        </div>
+         </section>
+
+     <!-- Botones de Recursos Digitales -->
+     <section class="py-16 bg-black bg-opacity-50">
+         <div class="container mx-auto px-6">
+             <h2 class="text-4xl font-bold text-center mb-12">
+                 <span class="neon-green">Recursos</span> Digitales
+             </h2>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                 <!-- Programa de Entrenamiento -->
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-6 card-hover">
+                     <div class="text-center">
+                         <i class="fas fa-dumbbell text-3xl neon-green mb-4"></i>
+                         <h3 class="text-xl font-bold mb-4">PROGRAMA DE ENTRENAMIENTO POWERFIT</h3>
+                         <a href="https://docs.google.com/spreadsheets/d/1vXxlV28LP_Zxynhs4QJHZLyfO2BLjeCReypNKP1uEf8/edit?gid=977557021#gid=977557021" target="_blank" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors inline-block">
+                             Acceder
+                         </a>
+                     </div>
+                 </div>
+
+                 <!-- Plan Alimenticio -->
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-6 card-hover">
+                     <div class="text-center">
+                         <i class="fas fa-apple-alt text-3xl neon-green mb-4"></i>
+                         <h3 class="text-xl font-bold mb-4">PLAN ALIMENTICIO</h3>
+                         <a href="https://docs.google.com/spreadsheets/d/1tMRV3RqHVDNrBd15oJgo7zRm_AurFF1mVZ0OaufkmIg/edit?gid=463847089#gid=463847089" target="_blank" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors inline-block">
+                             Acceder
+                         </a>
+                     </div>
+                 </div>
+
+                 <!-- Ejercicios -->
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-6 card-hover">
+                     <div class="text-center">
+                         <i class="fas fa-running text-3xl neon-green mb-4"></i>
+                         <h3 class="text-xl font-bold mb-4">EJERCICIOS</h3>
+                         <a href="https://docs.google.com/spreadsheets/d/1nejMyRw9EtyOi5f1R5DMPt-8D1cgN4anwW1LddGFRNI/edit?gid=2037818824#gid=2037818824" target="_blank" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors inline-block">
+                             Acceder
+                         </a>
+                     </div>
+                 </div>
+
+                 <!-- Preguntas Frecuentes -->
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-6 card-hover">
+                     <div class="text-center">
+                         <i class="fas fa-question-circle text-3xl neon-green mb-4"></i>
+                         <h3 class="text-xl font-bold mb-4">PREGUNTAS FRECUENTES</h3>
+                         <a href="https://docs.google.com/spreadsheets/d/13fmwQ9JkKWAdLpx6s6PnjM58_UrnWknMVwWwkuN_2ec/edit?gid=1333245935#gid=1333245935" target="_blank" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors inline-block">
+                             Acceder
+                         </a>
+                     </div>
+                 </div>
+
+                 <!-- VIP -->
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-6 card-hover">
+                     <div class="text-center">
+                         <i class="fas fa-crown text-3xl text-yellow-400 mb-4"></i>
+                         <h3 class="text-xl font-bold mb-4 text-yellow-400">VIP</h3>
+                         <a href="https://docs.google.com/spreadsheets/d/1Hp0LkuWrIe9STxWLHxVRCYPL_1KlGDYCCHsWakkGsSY/edit?gid=1726150644#gid=1726150644" target="_blank" class="bg-black text-yellow-400 border-2 border-yellow-400 font-bold py-3 px-6 rounded-lg hover:bg-yellow-400 hover:text-black transition-colors inline-block">
+                             Acceder
+                         </a>
+                     </div>
+                 </div>
+
+                 <!-- Competencia Power Fit -->
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-6 card-hover">
+                     <div class="text-center">
+                         <i class="fas fa-trophy text-3xl neon-green mb-4"></i>
+                         <h3 class="text-xl font-bold mb-4">COMPETENCIA POWER FIT</h3>
+                         <a href="https://docs.google.com/spreadsheets/d/1A-z_0Zitcvlpgowj1ZkwlAquDCxEYMruPUa_FFssxhY/edit?gid=939232402#gid=939232402" target="_blank" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors inline-block">
+                             Acceder
+                         </a>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- Horarios Section -->
+    <section id="horarios" class="py-16 bg-black bg-opacity-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="neon-green">Horarios</span> de Atención
+            </h2>
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-dark-gray bg-opacity-80 rounded-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-clock text-4xl neon-green mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Lunes a Viernes</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                                                 <div class="text-center">
+                             <h4 class="text-lg font-bold neon-green mb-2">Mañana</h4>
+                             <p class="text-xl">7:30 a.m. - 12:00 p.m.</p>
+                         </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-bold neon-green mb-2">Tarde</h4>
+                            <p class="text-xl">4:30 p.m. - 9:00 p.m.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planes Section -->
+    <section id="planes" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                Nuestros <span class="neon-green">Planes</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Plan Básico -->
+                <div class="bg-dark-gray bg-opacity-80 rounded-lg p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-dumbbell text-4xl neon-green mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Plan Básico</h3>
+                        <div class="w-20 h-1 bg-neon-green mx-auto mb-4"></div>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Acceso libre al gimnasio
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Uso de máquinas y pesas
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Ideal para personas con experiencia
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Sigue tu propia rutina
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Acceso a vestidores
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold neon-green mb-4">$400 MXN</p>
+                        <p class="text-sm text-gray-400 mb-6">por mes</p>
+                        <a href="#contacto" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors">
+                            Elegir Plan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plan Personalizado -->
+                <div class="bg-dark-gray bg-opacity-80 rounded-lg p-8 card-hover border-2 border-neon-green relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-neon-green text-black px-4 py-1 rounded-full text-sm font-bold">MÁS POPULAR</span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <i class="fas fa-user-tie text-4xl neon-green mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Plan Personalizado</h3>
+                        <div class="w-20 h-1 bg-neon-green mx-auto mb-4"></div>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Rutina personalizada
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Entrenador calificado
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Seguimiento personalizado
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Todo del plan básico
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-neon-green mr-3"></i>
+                            Evaluación física mensual
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold neon-green mb-4">$700 MXN</p>
+                        <p class="text-sm text-gray-400 mb-6">por mes</p>
+                        <a href="#contacto" class="bg-neon-green text-black font-bold py-3 px-6 rounded-lg hover:bg-green-400 transition-colors">
+                            Elegir Plan
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-16 bg-black bg-opacity-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">
+                <span class="neon-green">Contacto</span>
+            </h2>
+                         <div class="max-w-4xl mx-auto">
+                 <div class="bg-dark-gray bg-opacity-80 rounded-lg p-8 card-hover">
+                     <h3 class="text-2xl font-bold mb-6 neon-green text-center">Información de Contacto</h3>
+                                           <div class="grid md:grid-cols-2 gap-8 mb-8">
+                          <div class="flex items-center">
+                              <i class="fas fa-map-marker-alt text-neon-green mr-4 text-xl"></i>
+                              <div>
+                                  <p class="font-bold">Dirección</p>
+                                  <p>Cuicuilco #5772 Col. Libertad</p>
+                                  <p>Ciudad Juárez, Chihuahua</p>
+                              </div>
+                          </div>
+                          <div class="flex items-center">
+                              <i class="fas fa-clock text-neon-green mr-4 text-xl"></i>
+                              <div>
+                                  <p class="font-bold">Horarios</p>
+                                                                     <p>Lunes a Viernes</p>
+                                   <p>7:30 a.m. - 12:00 p.m.</p>
+                                   <p>4:30 p.m. - 9:00 p.m.</p>
+                              </div>
+                          </div>
+                      </div>
+                     
+                     <!-- Botón de Messenger -->
+                     <div class="text-center">
+                         <a href="https://m.me/PowerFitEM" target="_blank" class="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors font-bold inline-flex items-center">
+                             <i class="fab fa-facebook-messenger mr-2 text-xl"></i>Enviar Mensaje por Messenger
+                         </a>
+                     </div>
+                 </div>
+             </div>
+            
+                         <!-- Enlaces adicionales -->
+             <div class="text-center mt-12">
+                 <h3 class="text-2xl font-bold mb-6 neon-green">Síguenos</h3>
+                 <div class="flex justify-center">
+                     <a href="https://www.facebook.com/PowerFitEM" target="_blank" class="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors font-bold">
+                         <i class="fab fa-facebook mr-2"></i>Síguenos en Facebook
+                     </a>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="logo-circle mr-3">
+                    <div class="logo-letters">PF</div>
+                </div>
+                <h3 class="text-xl font-bold">
+                    <span class="neon-green">POWER</span><span class="dark-blue">FIT</span>
+                </h3>
+            </div>
+            <p class="text-gray-400">&copy; 2024 Power Fit. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Chat Bot -->
+    <div class="chat-bot">
+        <button id="chat-btn" class="bg-neon-green text-black p-4 rounded-full shadow-lg hover:bg-green-400 transition-colors">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <div id="chat-window" class="chat-window">
+        <div class="bg-dark-blue text-white p-4 rounded-t-lg">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold">Power Fit - Asistente</h3>
+                <button id="close-chat" class="text-white hover:text-neon-green">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div id="chat-messages" class="p-4 h-80 overflow-y-auto bg-gray-100">
+                         <div class="mb-4">
+                 <div class="bg-dark-blue text-white p-3 rounded-lg max-w-xs">
+                     <p>¡Hola! 👋 Soy el asistente virtual de Power Fit. ¡Estoy aquí para ayudarte en tu viaje fitness! 💪</p>
+                     <p class="mt-2 text-sm">Pregúntame sobre horarios, planes, rutinas, nutrición y mucho más.</p>
+                 </div>
+             </div>
+        </div>
+        <div class="p-4 border-t">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-neon-green">
+                <button id="send-chat" class="bg-neon-green text-black px-4 py-2 rounded-lg hover:bg-green-400 transition-colors">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
